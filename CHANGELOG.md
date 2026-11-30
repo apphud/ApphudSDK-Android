@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.8.0
+## 3.7.3 — 2026-11-30
 
 - `Apphud.platform`, `PlatformProtocol` and `PlatformUserPropertyKeyDescribing` are now public behind the `@ApphudPlatformApi` opt-in. Apps see no change; using them without `@OptIn(ApphudPlatformApi::class)` gives a compiler warning.
 
