@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.8.0 — 2026-12-01
+
+- Add `ApphudFlutter.syncPurchasesInObserverMode()`, as a suspend function and with a Java-callable callback, for platform integrations that need the result of an observer mode sync. It succeeds once the backend has answered, also when there was nothing new to send. It returns an error when Google Play, the network or the backend fails, when the user logs out during the sync, and before `Apphud.start`. `ApphudFlutter.syncPurchases()` is unchanged.
+- Add `ApphudFlutter.identityVersion()`, which returns the identity version of the current launch, or `null` until `Apphud.start` has chosen it.
+- The `paywall_checkout_initiated`, `paywall_payment_cancelled` and `paywall_payment_error` events now carry `base_plan_id` and `product_bundle_id`, which tell the base plans of one subscription apart. A value that isn't known is left out.
+
 ## 3.7.3 — 2026-11-30
 
 - `Apphud.platform`, `PlatformProtocol` and `PlatformUserPropertyKeyDescribing` are now public behind the `@ApphudPlatformApi` opt-in. Apps see no change; using them without `@OptIn(ApphudPlatformApi::class)` gives a compiler warning.
