@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.8.1 — 2026-12-15
 
 - Add `ApphudProduct.isConsumable` and `ApphudGroup.isConsumable(productId)`: whether a product is consumable, as set for it in Apphud (the products and paywalls responses' `product_type`). `null` when the server does not tell. Google Play has no consumable type of its own, so this is what to pass to `consumableInAppProduct` when purchasing a one-time product.
 
