@@ -13,4 +13,15 @@ internal data class ApphudProductDto(
     @SerializedName("item_id")
     val itemId: String,
     val properties: Map<String, Any>? = null,
-)
+    @SerializedName("product_type")
+    val productType: String? = null,
+) {
+    companion object {
+        fun consumable(productType: String?): Boolean? =
+            when (productType) {
+                "consumable" -> true
+                "inapp", "subscription" -> false
+                else -> null
+            }
+    }
+}

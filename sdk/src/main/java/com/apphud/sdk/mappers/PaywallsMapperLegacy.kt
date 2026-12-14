@@ -1,6 +1,7 @@
 package com.apphud.sdk.mappers
 
 import com.apphud.sdk.domain.ApphudPaywall
+import com.apphud.sdk.internal.data.dto.ApphudProductDto
 import com.apphud.sdk.domain.ApphudPaywallScreen
 import com.apphud.sdk.domain.ApphudProduct
 import com.apphud.sdk.internal.data.dto.ApphudPaywallDto
@@ -35,6 +36,7 @@ internal class PaywallsMapperLegacy(
                         itemId = item.itemId,
                     ).also { product ->
                         product.properties = item.properties
+                        product.isConsumable = ApphudProductDto.consumable(item.productType)
                     }
                 },
             screen = paywallDto.screen?.let {

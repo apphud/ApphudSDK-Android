@@ -75,6 +75,14 @@ data class ApphudProduct(
 ) {
     internal var properties: Map<String, Any>? = null
 
+    /**
+     * Whether the product is consumable, as set for it in Apphud (`product_type`).
+     * `null` when the server does not tell. Google Play has no consumable type of its own,
+     * so pass this to `consumableInAppProduct` when purchasing a one-time product.
+     */
+    var isConsumable: Boolean? = null
+        internal set
+
     fun type(): ApphudProductType? {
         productDetails?.let {
             if (it.productType == BillingClient.ProductType.SUBS) {
