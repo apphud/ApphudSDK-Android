@@ -1,7 +1,7 @@
 package com.apphud.sdk.internal.data.mapper
 
+import com.apphud.sdk.domain.ApphudCatalogProductType
 import com.apphud.sdk.domain.ApphudGroup
-import com.apphud.sdk.internal.data.dto.ApphudProductDto
 import com.apphud.sdk.domain.ApphudProduct
 import com.apphud.sdk.internal.data.dto.ApphudGroupDto
 
@@ -27,9 +27,17 @@ internal class ProductMapper {
                             itemId = item.itemId,
                         ).also { product ->
                             product.properties = item.properties
-                            product.isConsumable = ApphudProductDto.consumable(item.productType)
+                            product.productType = catalogProductType(item.productType)
                         }
                     },
             )
         }
 }
+
+internal fun catalogProductType(productType: String?): ApphudCatalogProductType? =
+    when (productType) {
+        "subscription" -> ApphudCatalogProductType.SUBSCRIPTION
+        "inapp" -> ApphudCatalogProductType.NON_CONSUMABLE
+        "consumable" -> ApphudCatalogProductType.CONSUMABLE
+        else -> null
+    }

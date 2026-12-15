@@ -1,5 +1,6 @@
 package com.apphud.sdk.internal.data.mapper
 
+import com.apphud.sdk.domain.ApphudCatalogProductType
 import com.apphud.sdk.domain.ApphudGroup
 import com.apphud.sdk.internal.data.dto.ApphudGroupDto
 import com.apphud.sdk.internal.data.dto.ApphudPaywallDto
@@ -34,16 +35,16 @@ class ProductMapperTest {
     }
 
     @Test
-    fun `GIVEN each product_type EXPECT isConsumable on the group product`() {
-        assertEquals(true, groupProductConsumable("consumable"))
-        assertEquals(false, groupProductConsumable("inapp"))
-        assertEquals(false, groupProductConsumable("subscription"))
-        assertNull(groupProductConsumable(null))
-        assertNull(groupProductConsumable("something_new"))
+    fun `GIVEN each product_type EXPECT productType on the group product`() {
+        assertEquals(ApphudCatalogProductType.CONSUMABLE, groupProductType("consumable"))
+        assertEquals(ApphudCatalogProductType.NON_CONSUMABLE, groupProductType("inapp"))
+        assertEquals(ApphudCatalogProductType.SUBSCRIPTION, groupProductType("subscription"))
+        assertNull(groupProductType(null))
+        assertNull(groupProductType("something_new"))
     }
 
     @Test
-    fun `GIVEN group products EXPECT isConsumable by product id`() {
+    fun `GIVEN group products EXPECT productType by product id`() {
         val group = ProductMapper().map(
             listOf(
                 ApphudGroupDto(
@@ -55,46 +56,46 @@ class ProductMapperTest {
             ),
         ).single()
 
-        assertEquals(true, group.isConsumable("gems_100"))
-        assertEquals(false, group.isConsumable("unlock"))
-        assertNull(group.isConsumable("plain"))
-        assertNull(group.isConsumable("missing"))
+        assertEquals(ApphudCatalogProductType.CONSUMABLE, group.productType("gems_100"))
+        assertEquals(ApphudCatalogProductType.NON_CONSUMABLE, group.productType("unlock"))
+        assertNull(group.productType("plain"))
+        assertNull(group.productType("missing"))
     }
 
     @Test
-    fun `GIVEN consumable product_type EXPECT isConsumable on both paywall mappers`() {
+    fun `GIVEN consumable product_type EXPECT productType on both paywall mappers`() {
         val paywall = paywallDto(productDto("consumable"))
 
-        assertEquals(true, PaywallsMapper(gson).map(paywall).products?.single()?.isConsumable)
-        assertEquals(true, PaywallsMapperLegacy(GsonParser(gson)).map(paywall).products?.single()?.isConsumable)
+        assertEquals(ApphudCatalogProductType.CONSUMABLE, PaywallsMapper(gson).map(paywall).products?.single()?.productType)
+        assertEquals(ApphudCatalogProductType.CONSUMABLE, PaywallsMapperLegacy(GsonParser(gson)).map(paywall).products?.single()?.productType)
     }
 
     @Test
-    fun `GIVEN group product with isConsumable EXPECT it survives the cache round-trip`() {
+    fun `GIVEN group product with productType EXPECT it survives the cache round-trip`() {
         val group = ProductMapper().map(listOf(ApphudGroupDto("g1", "Gems", null, listOf(productDto("consumable"))))).single()
 
         val restored = gson.fromJson(gson.toJson(group), ApphudGroup::class.java)
 
-        assertEquals(true, restored.products?.single()?.isConsumable)
+        assertEquals(ApphudCatalogProductType.CONSUMABLE, restored.products?.single()?.productType)
     }
 
     @Test
-    fun `GIVEN cached group product without isConsumable EXPECT null`() {
+    fun `GIVEN cached group product without productType EXPECT null`() {
         val group = ProductMapper().map(listOf(ApphudGroupDto("g1", "Gems", null, listOf(productDto(null))))).single()
-        val cached = gson.toJson(group).replace(",\"isConsumable\":null", "")
+        val cached = gson.toJson(group).replace(",\"productType\":null", "")
 
         val restored = gson.fromJson(cached, ApphudGroup::class.java)
 
-        assertNull(restored.products?.single()?.isConsumable)
+        assertNull(restored.products?.single()?.productType)
     }
 
-    private fun groupProductConsumable(productType: String?): Boolean? =
+    private fun groupProductType(productType: String?): ApphudCatalogProductType? =
         ProductMapper()
             .map(listOf(ApphudGroupDto("g1", "Gems", null, listOf(productDto(productType)))))
             .single()
             .products
             ?.single()
-            ?.isConsumable
+            ?.productType
 
     private fun productDto(productType: String?) =
         ApphudProductDto(

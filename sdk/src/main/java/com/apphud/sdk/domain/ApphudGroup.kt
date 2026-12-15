@@ -24,11 +24,11 @@ data class ApphudGroup(
     }
 
     /**
-     * Whether the product with this ID is consumable, as set for it in Apphud (`product_type`).
+     * The type of the product with this ID, as set for it in Apphud (`product_type`).
      * `null` when the product is not in this group or the server does not tell its type.
      */
-    fun isConsumable(productId: String): Boolean? {
-        return products?.firstOrNull { it.productId == productId && it.isConsumable != null }?.isConsumable
+    fun productType(productId: String): ApphudCatalogProductType? {
+        return products?.firstOrNull { it.productId == productId && it.productType != null }?.productType
     }
 
     /**
