@@ -34,6 +34,7 @@ internal class PaywallsMapper(
                         itemId = item.itemId,
                     ).also { product ->
                         product.properties = item.properties
+                        product.productType = catalogProductType(item.productType)
                     }
                 },
             screen = paywallDto.screen?.let {

@@ -24,6 +24,14 @@ data class ApphudGroup(
     }
 
     /**
+     * The type of the product with this ID, as set for it in Apphud (`product_type`).
+     * `null` when the product is not in this group or the server does not tell its type.
+     */
+    fun productType(productId: String): ApphudCatalogProductType? {
+        return products?.firstOrNull { it.productId == productId && it.productType != null }?.productType
+    }
+
+    /**
      * Returns `true` if this permission group has active subscription.
      * Keep in mind, that this method doesn't take into account non-renewing purchases.
      */

@@ -13,4 +13,6 @@ internal data class ApphudProductDto(
     @SerializedName("item_id")
     val itemId: String,
     val properties: Map<String, Any>? = null,
+    @SerializedName("product_type")
+    val productType: String? = null,
 )

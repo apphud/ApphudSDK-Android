@@ -10,6 +10,16 @@ enum class ApphudProductType {
     INAPP
 }
 
+/**
+ * The type of a product as set for it in Apphud (`product_type`).
+ * Unlike [ApphudProductType], which Google Play reports, it tells a consumable from a non-consumable.
+ */
+enum class ApphudCatalogProductType {
+    SUBSCRIPTION,
+    NON_CONSUMABLE,
+    CONSUMABLE
+}
+
 enum class RecurrenceMode(val mode: Int) {
     FINITE_RECURRING(2),
     INFINITE_RECURRING(1),
@@ -74,6 +84,14 @@ data class ApphudProduct(
     internal val itemId: String?,
 ) {
     internal var properties: Map<String, Any>? = null
+
+    /**
+     * The product's type, as set for it in Apphud (`product_type`).
+     * `null` when the server does not tell. Google Play has no consumable type of its own,
+     * so pass `consumableInAppProduct = true` when purchasing a [ApphudCatalogProductType.CONSUMABLE] product.
+     */
+    var productType: ApphudCatalogProductType? = null
+        internal set
 
     fun type(): ApphudProductType? {
         productDetails?.let {

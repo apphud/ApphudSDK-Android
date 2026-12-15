@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.8.1 — 2026-12-15
+
+- Add `ApphudProduct.productType` and `ApphudGroup.productType(productId)`: the product's type as set for it in Apphud (the products and paywalls responses' `product_type`), one of `ApphudCatalogProductType.SUBSCRIPTION`, `NON_CONSUMABLE` and `CONSUMABLE`. `null` when the server does not tell. Google Play has no consumable type of its own, so pass `consumableInAppProduct = true` when purchasing a `CONSUMABLE` product. `ApphudProduct.type()` still returns the type Google Play reports.
+
 ## 3.8.0 — 2026-12-01
 
 - Add `ApphudFlutter.syncPurchasesInObserverMode()`, as a suspend function and with a Java-callable callback, for platform integrations that need the result of an observer mode sync. It succeeds once the backend has answered, also when there was nothing new to send. It returns an error when Google Play, the network or the backend fails, when the user logs out during the sync, and before `Apphud.start`. `ApphudFlutter.syncPurchases()` is unchanged.
